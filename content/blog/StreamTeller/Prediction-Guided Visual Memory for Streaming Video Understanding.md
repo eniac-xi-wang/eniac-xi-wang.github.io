@@ -8,6 +8,7 @@ summary: 一段视频里，如果只能留下很少的视觉 token，该留哪�
 cover: assets/streamteller-teaser.png
 links:
   - "[GitHub](https://github.com/eniac-xi-wang/StreamTeller)"
+  - "[Project page](https://eniac-xi-wang.github.io/StreamTeller/)"
 draft: false
 demo: false
 featured: true
@@ -15,6 +16,7 @@ status: ongoing
 sidebar_order: 100
 sidebar_only: false
 sidebar_title: StreamTeller
+sidebar_url: https://eniac-xi-wang.github.io/StreamTeller/
 ---
 ![左侧为 StreamTeller 的打分、编码流程与 token 保留率曲线。右侧按时间对齐机械臂抓放方块的七帧画面、预测误差与保留的 patch。此片段早期、近期与末尾的平均保留率分别为 14%、39% 和 100%。](assets/streamteller-teaser.png)
 

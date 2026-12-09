@@ -43,8 +43,11 @@ def write_site(posts, output, sidebar="", robots=""):
     footer = (ROOT / 'footer.template.html').read_text().strip()
     template = Template((ROOT / 'article.template.html').read_text())
     for i, post in enumerate(posts):
-        following = posts[(i + 1) % len(posts)]
-        page = template.substitute(ROBOTS=robots, TITLE=escape(post['title']), CATEGORY=escape(post['category']), MINUTES=post['minutes'], DESCRIPTION=escape(post['description']), BODY=post['body'], TOC=post['toc'], NEXT_URL=f'{following["slug"]}.html', NEXT_TITLE=escape(following['title']), FOOTER=footer)
+        next_url, next_title = 'index.html#notes', '返回文章列表'
+        if len(posts) > 1:
+            following = posts[(i + 1) % len(posts)]
+            next_url, next_title = f'{following["slug"]}.html', following['title']
+        page = template.substitute(ROBOTS=robots, TITLE=escape(post['title']), CATEGORY=escape(post['category']), MINUTES=post['minutes'], DESCRIPTION=escape(post['description']), BODY=post['body'], TOC=post['toc'], NEXT_URL=next_url, NEXT_TITLE=escape(next_title), FOOTER=footer)
         (output / f'{post["slug"]}.html').write_text(page)
 
     categories = ['随想', '手记', '项目']
