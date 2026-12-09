@@ -116,22 +116,82 @@
             </div>
           </article>
         </div>
-                <div class="item-list">
+        <div class="item-list">
           <article class="item-row">
             <div class="item-media">
               <div class="one">
-                <div class="two" id='weaver_project_image'>
-                  <!-- <img src='images/weaver.png' width="240" alt="Weaver Project Thumbnail"> -->
+                <div class="two">
+                  <img src="images/streamteller-teaser.png" width="240" alt="StreamTeller prediction errors and retained patches as a robot picks up a block">
                 </div>
               </div>
             </div>
             <div class="item-content">
-              <span class="papertitle">StreamTeller: Perception-First Memory with Event-Driven Visual Evidence</span><br>
+              <span class="papertitle">StreamTeller: Prediction-Guided Visual Memory for Streaming Video Understanding</span><br>
               <a href="https://eniac-xi-wang.github.io/StreamTeller/">project page</a> /
-              <a href="https://github.com/eniac-xi-wang/StreamTeller">github</a>
+              <a href="https://github.com/eniac-xi-wang/StreamTeller">github</a> /
+              <a href="https://eniac-xi-wang.github.io/blog/streamteller.html">blog</a>
               <p></p>
               <p>
-                StreamTeller is a training-free plug-in mechanism that addresses the memory-perception conflict in streaming video understanding. It organizes video streams into event nodes, each containing a structured caption and optional visual evidence. An event-driven gating strategy generates captions only upon semantic drift, and a perception-first retrieval strategy loads historical memory on demand. This design explicitly separates perception from memory, improving long-term recall while minimizing interference with current perception.
+                StreamTeller uses V-JEPA to predict patch features for each new pair of video frames. It keeps visual tokens where the prediction error is high, so a brief action can receive more of the memory budget than a static scene. The scorer needs no additional training.
+              </p>
+            </div>
+          </article>
+
+          <article class="item-row">
+            <div class="item-media">
+              <div class="one">
+                <div class="two">
+                  <img src="images/strict-causal-attention.svg" width="240" alt="Standard and strict causal attention masks side by side">
+                </div>
+              </div>
+            </div>
+            <div class="item-content">
+              <span class="papertitle">Strict Causal Attention: Does a token need to attend to itself?</span><br>
+              <a href="https://eniac-xi-wang.github.io/strict-causal-attention/">project page</a> /
+              <a href="https://github.com/eniac-xi-wang/strict-causal-attention">github</a> /
+              <a href="https://eniac-xi-wang.github.io/blog/strict-causal-attention.html">blog</a>
+              <p></p>
+              <p>
+                Removing the diagonal from the causal mask lets each token attend only to earlier tokens in the same document. Its own representation still passes through the residual stream. In paired runs from 100M to 1.6B parameters, this change slightly lowered validation perplexity on both FineWeb-Edu and C4.
+              </p>
+            </div>
+          </article>
+
+          <article class="item-row">
+            <div class="item-media">
+              <div class="one">
+                <div class="two">
+                  <img src="images/code2audio-rain.png" width="240" alt="Spectrograms of recorded rain and the rain synthesized in Python">
+                </div>
+              </div>
+            </div>
+            <div class="item-content">
+              <span class="papertitle">Code2Audio: Recreating Sound with Agent-Written Python</span><br>
+              <a href="https://github.com/eniac-xi-wang/Code2Audio">github</a> /
+              <a href="https://github.com/eniac-xi-wang/Code2Audio/tree/main/examples/rain">rain example</a> /
+              <a href="https://eniac-xi-wang.github.io/game/code2audio.html">blog</a>
+              <p></p>
+              <p>
+                Starting with eight seconds of recorded rain, a coding agent measures the spectrum and writes a Python program that synthesizes droplet impacts over a steady background. Each dataset example pairs the program and its parameters with a caption and the audio it generates.
+              </p>
+            </div>
+          </article>
+
+          <article class="item-row">
+            <div class="item-media">
+              <div class="one">
+                <div class="two">
+                  <img src="images/gamebench-celeste.png" width="240" alt="Frame 47 of the 94-frame Celeste Classic baseline replay">
+                </div>
+              </div>
+            </div>
+            <div class="item-content">
+              <span class="papertitle">GameBench: How much can a coding agent improve a working game solution?</span><br>
+              <a href="https://github.com/eniac-xi-wang/GameBench">github</a> /
+              <a href="https://github.com/eniac-xi-wang/GameBench/blob/main/results/RESULTS.md">results</a>
+              <p></p>
+              <p>
+                A coding agent starts with a working solution, the game source, and a simulator it can use to test revisions. GameBench measures the improvement across 14 tasks in five games, from the number of frames needed to clear a room in Celeste Classic to the number of shapes delivered in shapez.
               </p>
             </div>
           </article>
