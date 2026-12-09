@@ -261,11 +261,19 @@ class Vault:
         if section == 'blog':
             return '<aside class="research-sidebar" aria-label="Recent work"><h2>Recent work</h2>' + ''.join(rows) + '</aside>'
         return '<aside class="journal-sidebar" aria-label="正在做"><h2 class="sidebar-heading">正在做</h2>' + ''.join(rows) + '</aside>'
-RUBY_RENDERER = """require 'rdoc'; require 'rdoc/markdown'; require 'rdoc/markup/to_html'
+RUBY_RENDERER = r"""require 'rdoc'; require 'rdoc/markdown'; require 'rdoc/markup/to_html'
+class BlogHTML < RDoc::Markup::ToHtml
+  def parse_url(url)
+    scheme, target, id = super
+    # Leave local Markdown destinations intact for the vault's slug resolver.
+    scheme = 'link' if scheme == 'http' && target.match?(%r{\A(?![\w+.-]+:|//)[^?#]+\.md(?:#|\z)}i)
+    [scheme, target, id]
+  end
+end
 options = RDoc::Options.new
 options.pipe = true
 options.output_decoration = false
-puts RDoc::Markup::ToHtml.new(options).convert(RDoc::Markdown.parse(STDIN.read))
+puts BlogHTML.new(options).convert(RDoc::Markdown.parse(STDIN.read))
 """
 
 
