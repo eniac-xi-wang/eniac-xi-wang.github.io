@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  $ROBOTS<meta name="theme-color" content="#ffffff"><script src="theme.js?v=2"></script>
+  <title>Game · Qinian Wang</title>
+  <script src="listing-data.js?v=1" defer></script>
+  <link rel="icon" href="assets/plane.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="neon.css?v=30"><link rel="stylesheet" href="timeline.css?v=11"><link rel="stylesheet" href="listing.css?v=8"><link rel="stylesheet" href="typography.css?v=2"><link rel="stylesheet" href="theme.css?v=2"><script src="pixel-dissolve.js?v=3" defer></script><script src="post-dissolve.js?v=12" defer></script><script src="pixel-scene.js?v=6" defer></script><script src="flight-engine.js?v=2" defer></script><script src="pixel-type.js" defer></script><script src="game.js?v=7" defer></script><script src="timeline.js?v=12" defer></script><script src="listing.js?v=10" defer></script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#notes">跳到文章</a>
+  <div class="page">
+    <main>
+      <section class="arcade" id="flight-header" data-mode="nav" data-layout="nav" aria-label="文章与飞行">
+        <div class="timeline-surface" id="timeline-surface">
+          <nav class="timeline-viewport" id="timeline-viewport" aria-label="文章时间线">
+            <div class="timeline-track" id="timeline-track"><div class="timeline-group">$TIMELINE</div></div>
+          </nav>
+          <button class="timeline-plane" id="timeline-plane" type="button" aria-label="Play"><img src="assets/nav-plane.svg" width="26" height="18" alt=""></button>
+        </div>
+        <div class="game-world" id="game-world" lang="en" hidden inert aria-hidden="true">
+          <canvas id="game" tabindex="0" aria-label="Click the plane to play. Auto-fire. Move with arrow keys, WASD, mouse or touch. Click or tap to warp. Space to play or pause; Escape to pause.">Canvas is not supported.</canvas>
+          <button type="button" id="game-plane" aria-label="Play"></button>
+          <div class="game-hud">
+            <output id="game-score" aria-label="Score">000000</output>
+            <div class="game-hud-right"><span id="game-lives" aria-label="3 lives">▪ ▪ ▪</span><button id="game-exit" type="button" aria-label="Back to timeline"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M6 2h2v4h6v2H8v4H6v-2H4V8H2V6h2V4h2z"/></svg></button></div>
+          </div>
+          <div class="game-overlay" id="game-overlay" hidden>
+            <h2 id="game-heading" hidden></h2>
+            <button type="button" id="game-pause" aria-label="Resume" hidden>Pause</button>
+            <p id="game-result" hidden></p>
+          </div>
+          <p class="sr-only" id="game-status" role="status" aria-live="polite">Ready.</p>
+        </div>
+      </section>
+      <section class="notes" id="notes" aria-label="文章">
+        <script type="application/json" id="listing-config">$CONFIG</script>
+        <div class="journal-layout">
+          <nav class="post-filters" aria-label="文章分类">$FILTERS<span class="filter-marker" aria-hidden="true"></span></nav>
+          <form class="post-search" role="search">
+            <label class="sr-only" for="post-query">搜索文章</label>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.4"/></svg>
+            <input type="search" id="post-query" name="q" placeholder="搜索文章" enterkeyhint="search" autocomplete="off" aria-controls="post-list">
+          </form>
+          <div class="article-column">
+            <p class="listing-error" role="alert" hidden><span>加载失败，请重试。</span><button type="button" id="retry-listing">重试</button></p>
+            <div class="listing-surface">
+            <div class="filter-context" hidden><span id="filter-description"></span><button type="button" id="clear-filters">清除筛选</button></div>
+            <div class="post-list" id="post-list">$POSTS</div>
+            <p class="empty-list" hidden>没有找到相关文章。</p>
+            $PAGINATION
+            <span class="sr-only" id="search-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          $SIDEBAR
+        </div>
+      </section>
+    </main>
+    $FOOTER
+  </div>
+</body>
+</html>

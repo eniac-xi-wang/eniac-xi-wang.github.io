@@ -1,0 +1,94 @@
+:root {
+  --paper: #ffffff;
+  --title: #242c38;
+  --body-text: #626d7b;
+  --prose-text: #3f4a53;
+  --secondary: #838b97;
+  --quiet: #8993a3;
+  --link: #64779f;
+  --link-hover: #374c96;
+  --active: #43557d;
+  --track-line: #e4e7ed;
+  --track-node: #bdc5d3;
+  --track-date: #a0a8b5;
+  --disabled: #b6bdc8;
+  --code-paper: #f0f1f6;
+  --code-ink: #615781;
+  --read: #63739d;
+  --read-node: #7c91da;
+  --read-halo: #e8edff;
+  --current: #6056a5;
+  --current-node: #8b68cc;
+  --current-halo: #ece6fa;
+  --game-ink: #4c6091;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --paper: #111318;
+  --ink: #dfe5ef;
+  --title: #e3e8f2;
+  --body-text: #adb7c7;
+  --prose-text: #c3cad6;
+  --secondary: #98a4b6;
+  --muted: #98a4b6;
+  --quiet: #8f9db1;
+  --link: #a5b7e3;
+  --link-hover: #d7e3ff;
+  --active: #ccd7fb;
+  --line: #2a303c;
+  --track-line: #2a303c;
+  --track-node: #65718a;
+  --track-date: #8996aa;
+  --disabled: #586274;
+  --code-paper: #1b202a;
+  --code-ink: #b4a6e2;
+  --read: #a1b4e5;
+  --read-node: #8eaaf0;
+  --read-halo: #26324c;
+  --current: #c1a5f5;
+  --current-node: #b393ef;
+  --current-halo: #362b4a;
+  --game-ink: #c3d5ff;
+  color-scheme: dark;
+}
+:root[data-theme='dark'] ::selection { background: #344368; color: #ecf1ff; }
+.portal-post .post-title, .article-page .article-header h1, .project-title { color: var(--title); }
+.post-summary, .project-description { color: var(--body-text); }
+.post-author, .page-signature, .contents summary, .reader-back { color: var(--secondary); }
+.post-author > :not(:first-child)::before { color: var(--track-date); }
+.sidebar-heading, .post-filters button, .post-search, .filter-context, .empty-list, .post-pagination, #article-toc a { color: var(--quiet); }
+.post-search input::placeholder { color: var(--quiet); }
+.post-filters button[aria-pressed='true'] { color: var(--active); }
+.post-links a, .prose a, .project-links, .filter-context button, .post-pagination button, .listing-error, .listing-error button { color: var(--link); }
+.project-links span { color: var(--secondary); }
+.post-title .post-link:hover, .post-title .post-link:focus-visible,
+.post-links a:hover, .post-links a:focus-visible, .prose a:hover, .prose a:focus-visible,
+.reader-back:hover, .reader-back:focus-visible, #article-toc a:hover, #article-toc a:focus-visible,
+.post-filters button:hover, .post-filters button:focus-visible,
+.journal-sidebar a:hover, .journal-sidebar a:focus-visible,
+.post-pagination button:hover:not(:disabled), .listing-error button:hover, .page-signature a:hover { color: var(--link-hover); }
+.post-pagination button:disabled { color: var(--disabled); }
+.timeline-viewport::before { background: var(--track-line); }
+.timeline-item::before, #article-toc a::before { background: var(--track-node); }
+.timeline-title { color: var(--quiet); }
+.timeline-item time { color: var(--track-date); }
+.timeline-title:hover, .timeline-item:focus-visible .timeline-title { color: var(--link-hover); }
+.toc-track::before { border-color: var(--track-line); }
+.route-progress { background: var(--read-node); }
+#article-toc a.is-read { color: var(--read); }
+#article-toc a.is-read::before { background: var(--read-node); box-shadow: 0 0 0 2px var(--read-halo); }
+#article-toc a[aria-current='location'] { color: var(--current); }
+#article-toc a[aria-current='location']::before { background: var(--current-node); box-shadow: 0 0 0 2px var(--current-halo); }
+.prose { color: var(--prose-text); }
+.prose blockquote { border-color: var(--current-node); color: var(--secondary); }
+.prose pre, .prose :not(pre) > code { background: var(--code-paper); }
+.prose :not(pre) > code { color: var(--code-ink); }
+.post-art-link::after { background: linear-gradient(90deg, var(--paper), transparent); }
+.game-world { background: var(--paper); }
+.game-hud, .game-overlay, #game-result { color: var(--game-ink); }
+.game-world button:hover, .game-world button:focus-visible { color: var(--link-hover); }
+.page-signature { flex-wrap: wrap; }
+.theme-choice { border: 0; border-radius: 0; padding: 2px 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.theme-choice:focus-visible { outline: 1px dotted #8b86c6; outline-offset: 4px; }
+.theme-choice option { background: var(--paper); color: var(--ink); }
+:root[data-input='pointer'] :is(button, select, summary, a):focus { outline: none; }

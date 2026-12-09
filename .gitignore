@@ -1,1 +1,39 @@
 .DS_Store
+
+# Local agent maintenance documents
+/.agent-docs/
+
+# Unapproved design drafts and previews
+/.design-drafts/
+
+# Generated site, local previews and optional local-only assets
+/dist/
+/.build/
+/.local-assets/
+__pycache__/
+*.pyc
+
+# Local Markdown editor settings and private working notes
+.obsidian/
+.trash/
+/content/drafts/
+
+# Local templates, except the requested public Markdown field reference
+/content/_templates/*
+!/content/_templates/完整字段示例.md
+
+# Agent-written local sample notes
+/content/blog/StreamTeller/StreamTeller.md
+/content/blog/Weaver：让观察进入推理过程/
+/content/blog/一次消融实验，应该记录什么/
+/content/blog/从一篇论文到一页笔记/
+/content/blog/正负提示，如何改变分割的边界/
+/content/game/一架飞机，一片弹幕/
+/content/game/像素里的速度感/
+/content/game/十分钟的小实验/
+
+# Local job research scripts and Safari snapshots
+/.job-work/
+
+# Local workspace for LaTeX resume sources
+/resume/

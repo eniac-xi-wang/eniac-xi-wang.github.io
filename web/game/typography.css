@@ -1,0 +1,53 @@
+@font-face { font-family: 'Game Pixel Latin'; src: url('assets/fonts/pixelify-sans-variable.ttf') format('truetype'); font-style: normal; font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Game Pixel Chinese'; src: url('assets/fonts/fusion-pixel-12px-zh-hans.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Petrona'; src: url('assets/fonts/petrona.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Petrona'; src: url('assets/fonts/petrona.ttf') format('truetype'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Petrona'; src: url('assets/fonts/petrona-italic.ttf') format('truetype'); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Source Han Serif CN'; src: url('assets/fonts/source-han-serif-cn-vf.woff2') format('woff2'); font-style: normal; font-weight: 250 900; font-display: swap; }
+
+:root {
+  --heading-font: 'Game Pixel Latin', 'Game Pixel Chinese', var(--sans);
+  --reading-font: 'Petrona', 'Source Han Serif CN', 'Songti SC', serif;
+}
+
+.portal-post .post-title,
+.article-page .article-header h1,
+.prose h2,
+.prose h3,
+.project-title,
+.next-note strong,
+.timeline-title {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+  -webkit-font-smoothing: auto;
+}
+
+.home-page,
+.home-page input,
+.home-page button,
+.article-page .contents,
+.article-page a,
+.page-signature {
+  font-family: var(--heading-font);
+  font-synthesis: none;
+  -webkit-font-smoothing: auto;
+}
+
+.home-page .post-filters button, .home-page .sidebar-heading { font-weight: 400; }
+.home-page .post-author,
+.home-page .sidebar-heading,
+.home-page .filter-context,
+.home-page .empty-list,
+.home-page .post-filters button,
+.home-page .post-search input,
+.timeline-item time,
+#article-toc a,
+#article-toc a[data-level='3'] { font-size: 12px; }
+.timeline-item time { letter-spacing: 0; }
+
+.article-page .prose { font-family: var(--reading-font); font-weight: 400; }
+.timeline-title { font-size: 12px; }
+.prose h2 { font-size: 24px; }
+.prose h3, .project-title, .next-note strong { font-size: 18px; }

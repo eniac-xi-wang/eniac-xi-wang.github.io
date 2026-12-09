@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article$PAGE_TITLE · Qinian Wang</title>
+  <meta name="description" content="Reading notes, research, and experiments.">
+  $ROBOTS
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="academic.css?v=3">
+  <script src="academic.js?v=3" defer></script>
+  <script src="listing.js?v=1" defer></script>
+</head>
+<body data-page="index" data-list-page="$PAGE_NUMBER" data-search-index="$SEARCH_INDEX">
+  <a class="skip-link" href="#articles">Skip to articles</a>
+  $HEADER
+  <div class="site-shell">
+    <div class="index-layout">
+      <main id="articles" class="article-index" lang="zh-CN">
+        <div class="search-result" lang="en" hidden><span role="status" aria-live="polite"></span><div class="search-actions"><button type="button" data-retry-search hidden>Retry</button><button type="button" data-clear-search>Clear</button></div></div>
+        <div class="article-list" tabindex="-1">$POSTS</div>
+        <p class="empty-state" lang="en" $EMPTY_HIDDEN>No articles found.</p>
+        <nav class="pagination" aria-label="Article pages" lang="en" $PAGINATION_HIDDEN>$PAGINATION</nav>
+      </main>
+      $SIDEBAR
+    </div>
+    $FOOTER
+  </div>
+</body>
+</html>

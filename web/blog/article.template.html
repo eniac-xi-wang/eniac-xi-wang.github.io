@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$TITLE · Article</title>
+  <meta name="description" content="$SUMMARY">
+  $ROBOTS
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="academic.css?v=3">
+  <script src="academic.js?v=3" defer></script>
+</head>
+<body data-page="article">
+  <a class="skip-link" href="#article">Skip to article</a>
+  $HEADER
+  <div class="site-shell">
+    <div class="reading-layout">
+      <main id="article" lang="zh-CN">
+        <article>
+          <header class="article-heading">
+            <p class="article-category" lang="en">$CATEGORY $DEMO</p>
+            <h1>$TITLE</h1>
+            <p class="article-deck">$SUMMARY</p>
+            <div class="article-meta" lang="en">$META</div>
+            $LINKS
+          </header>
+          <div class="article-body">$BODY</div>
+        </article>
+        $NEXT
+      </main>
+      <aside class="reading-sidebar">
+        <details class="toc" open><summary>Contents</summary><nav aria-label="On this page" lang="zh-CN">$TOC</nav></details>
+      </aside>
+    </div>
+    $FOOTER
+  </div>
+</body>
+</html>
